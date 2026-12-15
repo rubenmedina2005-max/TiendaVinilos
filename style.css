@@ -1313,6 +1313,116 @@ footer {
         transform: none;
     }
 }
+
+
+/* SECCION QUEEN */
+
+.queen {
+    width: min(100% - 88px, 1160px);
+    margin: 0 auto;
+    padding: 75px 0;
+    border-top: 1px solid var(--linea);
+}
+
+.queen-cabecera {
+    margin-bottom: 35px;
+}
+
+.queen-cabecera h2 {
+    margin: 15px 0;
+    font-family: "Oswald", Impact, sans-serif;
+    font-size: clamp(38px, 4.5vw, 56px);
+    font-weight: 500;
+    line-height: 1.08;
+}
+
+.queen-cabecera > p:last-child {
+    max-width: 500px;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.queen-contenido {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 25px;
+}
+
+.queen-video,
+.queen-gif {
+    padding: 18px;
+    border: 1px solid var(--linea);
+    border-radius: 14px;
+    background: var(--fondo-panel);
+}
+
+.queen-video h3,
+.queen-gif h3 {
+    margin: 0 0 16px;
+    color: var(--papel);
+    font-family: "Oswald", Impact, sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.queen-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 9px;
+}
+
+.queen-gif img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+    max-height: 290px;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+/* ADAPTACION A MOVILES */
+
+@media (max-width: 760px) {
+    .queen {
+        width: calc(100% - 36px);
+        padding: 55px 0;
+    }
+
+    .queen-contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .queen-gif img {
+        max-height: 250px;
+    }
+}
+.queen-enlace-video {
+    display: block;
+    text-decoration: none;
+    color: var(--papel);
+}
+
+.queen-enlace-video img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.queen-enlace-video span {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: var(--acento);
+    color: var(--fondo);
+    border-radius: 30px;
+    font-size: 13px;
+}
 .disco-precio {
     display: inline-block;
     margin-top: 9px;
