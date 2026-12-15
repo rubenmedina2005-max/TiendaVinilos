@@ -453,126 +453,22 @@ textarea:focus-visible {
 }
 
 .portada {
-    position: relative;
-    display: flex;
     aspect-ratio: 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     overflow: hidden;
     border-radius: 12px;
-    padding: 21px;
-    isolation: isolate;
     transition: filter 160ms ease, transform 180ms ease;
 }
 
-.portada::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), transparent 58%);
-    content: "";
+.portada img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .disco-enlace:hover .portada {
     filter: brightness(1.07);
     transform: translateY(-3px);
-}
-
-.portada-titulo {
-    max-width: 90%;
-    font-family: "Oswald", Impact, sans-serif;
-    font-size: clamp(22px, 2.4vw, 33px);
-    font-weight: 600;
-    letter-spacing: 0;
-    line-height: 1;
-    text-align: center;
-}
-
-.portada-artista {
-    margin-top: 11px;
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 1.6px;
-}
-
-.portada-queen {
-    background: #796849;
-    color: #f2e9d5;
-}
-
-.portada-amy {
-    align-items: flex-start;
-    background: #63352f;
-    color: #f2e9d5;
-}
-
-.portada-amy .portada-titulo {
-    font-size: clamp(29px, 3vw, 41px);
-    text-align: left;
-}
-
-.portada-daft {
-    background: #92825f;
-    color: #181a17;
-}
-
-.portada-daft .portada-titulo {
-    font-size: clamp(19px, 1.9vw, 25px);
-}
-
-.portada-soda {
-    background: #596962;
-    color: #ece8dd;
-}
-
-.portada-soda .portada-titulo {
-    font-size: clamp(25px, 2.8vw, 37px);
-}
-
-.portada-fleetwood {
-    background: #424951;
-    color: #e9dfc6;
-}
-
-.portada-fleetwood .portada-titulo {
-    font-size: clamp(29px, 3vw, 40px);
-}
-
-.portada-miles {
-    align-items: flex-start;
-    background: #49656c;
-    color: #e9e6d9;
-}
-
-.portada-miles .portada-titulo {
-    font-size: clamp(30px, 3.2vw, 44px);
-    text-align: left;
-}
-
-.disco-vinilo {
-    position: absolute;
-    z-index: -1;
-    right: -17%;
-    bottom: -13%;
-    width: 61%;
-    aspect-ratio: 1;
-    border: 1px solid rgba(241, 238, 229, 0.13);
-    border-radius: 50%;
-    background: repeating-radial-gradient(circle, #191a18 0 1px, #262724 2px 3px, #191a18 4px 6px);
-}
-
-.disco-vinilo::after {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 24%;
-    aspect-ratio: 1;
-    border: 2px solid rgba(241, 238, 229, 0.48);
-    border-radius: 50%;
-    background: #596f58;
-    content: "";
-    transform: translate(-50%, -50%);
 }
 
 .disco-info {
@@ -1153,26 +1049,6 @@ footer {
         gap: 23px 12px;
     }
 
-    .portada {
-        padding: 12px;
-    }
-
-    .portada-titulo,
-    .portada-queen .portada-titulo,
-    .portada-amy .portada-titulo,
-    .portada-daft .portada-titulo,
-    .portada-soda .portada-titulo,
-    .portada-fleetwood .portada-titulo,
-    .portada-miles .portada-titulo {
-        font-size: clamp(17px, 5vw, 25px);
-    }
-
-    .portada-artista {
-        margin-top: 8px;
-        font-size: 7px;
-        letter-spacing: 1px;
-    }
-
     .disco-info {
         align-items: flex-start;
         padding-top: 9px;
@@ -1382,12 +1258,13 @@ footer {
 
 .queen-contenido {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     gap: 25px;
 }
 
 .queen-video,
 .queen-gif {
+    min-width: 0;
     padding: 18px;
     border: 1px solid var(--linea);
     border-radius: 14px;
@@ -1414,9 +1291,9 @@ footer {
 .queen-gif img {
     display: block;
     width: 100%;
-    height: 100%;
-    min-height: 180px;
-    max-height: 290px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
     border-radius: 9px;
     object-fit: cover;
 }
@@ -1430,11 +1307,7 @@ footer {
     }
 
     .queen-contenido {
-        grid-template-columns: 1fr;
-    }
-
-    .queen-gif img {
-        max-height: 250px;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 .queen-enlace-video {
