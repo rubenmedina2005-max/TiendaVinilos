@@ -201,7 +201,7 @@ textarea:focus-visible {
     overflow: hidden;
     margin: 0;
     padding: 90px clamp(44px, 8vw, 120px);
-    background: #191a17;
+    background: #25271f;
 }
 
 .hero-contenido {
@@ -1092,11 +1092,11 @@ footer {
 
     .hero h1 {
         margin: 16px 0 13px;
-        font-size: clamp(44px, 11vw, 61px);
+       font-size: clamp(48px, 12vw, 68px);
     }
 
     .eslogan {
-        margin-bottom: 19px;
+      margin-bottom: 24px;
     }
 
     .hero-fondo {
@@ -1422,4 +1422,12 @@ footer {
     color: var(--fondo);
     border-radius: 30px;
     font-size: 13px;
+}
+.disco-precio {
+    display: inline-block;
+    margin-top: 9px;
+    color: var(--acento);
+    font-family: "Oswald", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
 }
