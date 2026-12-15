@@ -1312,6 +1312,7 @@ footer {
     .historia-imagen:hover img {
         transform: none;
     }
+
 }
 
 
@@ -1341,6 +1342,42 @@ footer {
     color: var(--texto-suave);
     font-size: 12px;
     line-height: 1.8;
+}
+
+.queen-marquee {
+    overflow: hidden;
+    margin: 0 0 30px;
+    padding: 16px 0;
+    border-block: 1px solid var(--linea);
+    color: var(--acento);
+    font-family: "Oswald", Impact, sans-serif;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.queen-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: queen-marquee 24s linear infinite;
+}
+
+.queen-marquee-track > span {
+    flex: 0 0 auto;
+    padding-right: 2.5rem;
+}
+
+@keyframes queen-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .queen-marquee-track {
+        animation: none;
+    }
 }
 
 .queen-contenido {
