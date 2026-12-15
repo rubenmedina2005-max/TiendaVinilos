@@ -10,7 +10,13 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <aside class="menu-lateral">
+    <button class="menu-toggle" type="button" aria-controls="menu-lateral" aria-expanded="true" aria-label="Cerrar menú">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <button class="menu-overlay" type="button" aria-label="Cerrar menú" hidden></button>
+    <aside class="menu-lateral" id="menu-lateral">
         <a class="logo" href="#inicio" aria-label="Tica's Vinyls, inicio">
             <img src="img/finallogo.png" alt="Logotipo de Tica's Vinyls">
         </a>
@@ -380,6 +386,56 @@
         }, { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.25, 0.5] });
 
         seccionesMenu.forEach((seccion) => observadorSecciones.observe(seccion));
+
+        const menuLateral = document.querySelector("#menu-lateral");
+        const menuToggle = document.querySelector(".menu-toggle");
+        const menuOverlay = document.querySelector(".menu-overlay");
+        const vistaMovil = window.matchMedia("(max-width: 760px)");
+        let menuAbierto = !vistaMovil.matches;
+
+        function actualizarMenu() {
+            document.body.classList.toggle("menu-cerrado", !menuAbierto);
+            menuToggle.setAttribute("aria-expanded", String(menuAbierto));
+            menuToggle.setAttribute("aria-label", menuAbierto ? "Cerrar menú" : "Abrir menú");
+            menuOverlay.hidden = !menuAbierto || !vistaMovil.matches;
+            menuLateral.setAttribute("aria-hidden", String(!menuAbierto));
+            menuLateral.inert = !menuAbierto;
+        }
+
+        menuToggle.addEventListener("click", () => {
+            menuAbierto = !menuAbierto;
+            actualizarMenu();
+        });
+
+        menuOverlay.addEventListener("click", () => {
+            menuAbierto = false;
+            actualizarMenu();
+        });
+
+        document.addEventListener("keydown", (evento) => {
+            if (evento.key === "Escape" && menuAbierto) {
+                menuAbierto = false;
+                actualizarMenu();
+                menuToggle.focus();
+            }
+        });
+
+        enlacesMenu.forEach((enlace) => {
+            enlace.addEventListener("click", () => {
+                if (vistaMovil.matches) {
+                    menuAbierto = false;
+                    actualizarMenu();
+                    menuToggle.focus();
+                }
+            });
+        });
+
+        vistaMovil.addEventListener("change", () => {
+            menuAbierto = !vistaMovil.matches;
+            actualizarMenu();
+        });
+
+        actualizarMenu();
     </script>
 </body>
 </html>
